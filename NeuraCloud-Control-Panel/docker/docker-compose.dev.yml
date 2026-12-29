@@ -1,0 +1,24 @@
+# Layanan pendukung untuk pengembangan lokal. Production memakai installer, bukan file ini.
+name: neuracloud-dev
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: neuracloud
+      MYSQL_USER: neuracloud
+      MYSQL_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports: ["127.0.0.1:3306:3306"]
+    volumes: ["mysql:/var/lib/mysql"]
+    healthcheck: { test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"], interval: 5s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["redis:/data"]
+  phpmyadmin:
+    image: phpmyadmin:5
+    environment: { PMA_HOST: mysql }
+    ports: ["127.0.0.1:8081:80"]
+    depends_on: { mysql: { condition: service_healthy } }
+volumes: { mysql: {}, redis: {} }

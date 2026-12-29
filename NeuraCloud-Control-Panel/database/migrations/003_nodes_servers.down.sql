@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS `databases`;
+DROP TABLE IF EXISTS database_hosts;
+DROP TABLE IF EXISTS backup_schedules;
+DROP TABLE IF EXISTS backups;
+DROP TABLE IF EXISTS server_resources;
+DROP TABLE IF EXISTS node_allocations;
+DROP TABLE IF EXISTS servers;
+DROP TABLE IF EXISTS product_nodes;
+DROP TABLE IF EXISTS nodes;

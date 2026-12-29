@@ -1,0 +1,10 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: { port: 5173, host: true },
+  build: { target: 'es2022', sourcemap: false, chunkSizeWarningLimit: 950 }, // chunk terbesar = three.js, hanya dimuat di landing page
+  test: { environment: 'jsdom' },
+});

@@ -1,0 +1,53 @@
+CREATE TABLE IF NOT EXISTS notifications (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  category ENUM('server','billing','account','system') NOT NULL,
+  level ENUM('info','success','warning','error') NOT NULL DEFAULT 'info',
+  title VARCHAR(150) NOT NULL,
+  body VARCHAR(500) NOT NULL,
+  link VARCHAR(255) NULL,
+  dedupe_key VARCHAR(100) NULL,
+  read_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_notif_dedupe (dedupe_key),
+  KEY ix_notif_user (user_id, read_at, created_at),
+  CONSTRAINT fk_notif_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS automation_jobs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  queue VARCHAR(32) NOT NULL,
+  job_id VARCHAR(120) NOT NULL,
+  name VARCHAR(64) NOT NULL,
+  subject_type VARCHAR(32) NULL,
+  subject_id BIGINT UNSIGNED NULL,
+  status ENUM('queued','processing','completed','retrying','failed') NOT NULL DEFAULT 'queued',
+  attempts INT UNSIGNED NOT NULL DEFAULT 0,
+  max_attempts INT UNSIGNED NOT NULL DEFAULT 1,
+  payload JSON NULL,
+  logs JSON NULL,
+  error TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  started_at DATETIME NULL,
+  completed_at DATETIME NULL,
+  UNIQUE KEY uq_job (queue, job_id),
+  KEY ix_job_status (status, created_at),
+  KEY ix_job_subject (subject_type, subject_id)
+);
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  actor_id BIGINT UNSIGNED NULL,
+  actor_label VARCHAR(191) NOT NULL DEFAULT 'system',
+  is_admin TINYINT(1) NOT NULL DEFAULT 0,
+  action VARCHAR(64) NOT NULL,
+  target_type VARCHAR(32) NULL,
+  target_id VARCHAR(64) NULL,
+  target_label VARCHAR(191) NULL,
+  metadata JSON NULL,
+  ip VARCHAR(45) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY ix_audit_actor (actor_id, created_at),
+  KEY ix_audit_target (target_type, target_id, created_at),
+  KEY ix_audit_action (action, created_at),
+  KEY ix_audit_admin (is_admin, created_at),
+  CONSTRAINT fk_audit_actor FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE SET NULL
+);

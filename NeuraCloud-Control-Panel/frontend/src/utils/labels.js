@@ -1,0 +1,24 @@
+/** [label, nada] untuk setiap status dari API. nada: good | warn | bad | info | mute */
+export const SERVER_STATUS = {
+  running: ['Menyala', 'good'], offline: ['Mati', 'mute'], starting: ['Menyalakan', 'info'], stopping: ['Mematikan', 'warn'], installing: ['Memasang', 'info'],
+  suspended: ['Dibekukan', 'bad'], error: ['Bermasalah', 'bad'], deleting: ['Menghapus', 'bad'], restoring: ['Memulihkan', 'info'], transferring: ['Dipindahkan', 'info'],
+};
+export const ORDER_STATUS = { pending: ['Menunggu pembayaran', 'warn'], paid: ['Dibayar', 'info'], completed: ['Selesai', 'good'], failed: ['Gagal', 'bad'], cancelled: ['Dibatalkan', 'mute'], expired: ['Kedaluwarsa', 'mute'], refunded: ['Direfund', 'mute'] };
+export const PROVISION_STATUS = { none: ['Tidak perlu', 'mute'], queued: ['Dalam antrean', 'info'], provisioning: ['Menyiapkan server', 'info'], installing: ['Memasang software', 'info'], completed: ['Server siap', 'good'], failed: ['Gagal disiapkan', 'bad'] };
+export const PAYMENT_STATUS = { pending: ['Menunggu pembayaran', 'warn'], review: ['Diperiksa admin', 'info'], paid: ['Lunas', 'good'], failed: ['Ditolak', 'bad'], expired: ['Kedaluwarsa', 'mute'], cancelled: ['Dibatalkan', 'mute'], refunded: ['Direfund', 'mute'] };
+export const BACKUP_STATUS = { pending: ['Menunggu', 'mute'], processing: ['Diproses', 'info'], completed: ['Selesai', 'good'], failed: ['Gagal', 'bad'] };
+export const JOB_STATUS = { queued: ['Antre', 'mute'], processing: ['Berjalan', 'info'], retrying: ['Dicoba lagi', 'warn'], completed: ['Selesai', 'good'], failed: ['Gagal', 'bad'] };
+export const HEALTH = { online: ['Online', 'good'], offline: ['Offline', 'bad'], unknown: ['Belum terhubung', 'mute'] };
+export const METHODS = { balance: 'Saldo NeuraCloud', qris: 'QRIS', ewallet: 'E-wallet', bank_transfer: 'Virtual account', manual: 'Transfer manual' };
+export const TX_TYPE = { purchase: 'Pembelian', renewal: 'Perpanjangan', topup: 'Top up', refund: 'Refund', adjustment: 'Penyesuaian' };
+export const ROLE = { customer: 'Customer', admin: 'Admin', super_admin: 'Super Admin' };
+
+const A = {
+  'auth.login': 'Masuk ke akun', 'auth.login_failed': 'Percobaan masuk gagal', 'auth.register': 'Mendaftar', 'auth.password_changed': 'Mengganti password', 'auth.password_reset': 'Mereset password', 'auth.refresh_reuse': 'Sesi mencurigakan dicabut',
+  'server.start': 'Menyalakan server', 'server.stop': 'Mematikan server', 'server.restart': 'Memulai ulang server', 'server.kill': 'Mematikan paksa server', 'server.command': 'Mengirim perintah console', 'server.rename': 'Mengganti nama server', 'server.startup': 'Mengubah startup', 'server.reinstall': 'Memasang software', 'server.suspend': 'Membekukan server', 'server.unsuspend': 'Mengaktifkan kembali server', 'server.delete': 'Menghapus server', 'server.transfer': 'Memindahkan server',
+  'file.write': 'Mengedit file', 'file.upload': 'Mengunggah file', 'file.mkdir': 'Membuat folder', 'file.copy': 'Menyalin file', 'file.move': 'Memindahkan file', 'file.compress': 'Mengompres file', 'file.extract': 'Mengekstrak arsip', 'file.delete': 'Menghapus file', 'sftp.write': 'Mengubah file lewat SFTP', 'sftp.create': 'Membuat file lewat SFTP', 'sftp.delete': 'Menghapus file lewat SFTP', 'sftp.rename': 'Mengganti nama lewat SFTP', 'sftp.create-directory': 'Membuat folder lewat SFTP',
+  'backup.create': 'Membuat backup', 'backup.restore': 'Memulihkan backup', 'backup.delete': 'Menghapus backup', 'backup.schedule': 'Mengubah jadwal backup', 'database.create': 'Membuat database', 'database.rotate': 'Mengganti password database', 'database.delete': 'Menghapus database',
+  'user.update': 'Mengubah pengguna', 'user.suspend': 'Menangguhkan pengguna', 'user.activate': 'Mengaktifkan pengguna', 'user.balance_adjust': 'Menyesuaikan saldo', 'node.create': 'Menambah node', 'node.update': 'Mengubah node', 'node.delete': 'Menghapus node', 'node.enroll_token': 'Membuat perintah instalasi node', 'node.allocations_add': 'Menambah port', 'node.allocations_remove': 'Menghapus port', 'database_host.create': 'Menambah host database', 'database_host.delete': 'Menghapus host database',
+  'product.create': 'Membuat paket', 'product.update': 'Mengubah paket', 'product.delete': 'Menghapus paket', 'software.update': 'Mengubah software', 'software.sync': 'Memperbarui daftar versi', 'order.retry': 'Mencoba ulang provisioning', 'order.cancel': 'Membatalkan order', 'payment.refund': 'Memproses refund', 'payment.approve': 'Menyetujui pembayaran', 'payment.reject': 'Menolak pembayaran', 'payment.sync': 'Mengecek status pembayaran', 'voucher.create': 'Membuat voucher', 'voucher.update': 'Mengubah voucher', 'voucher.delete': 'Menghapus voucher', 'queue.pause': 'Menjeda antrean', 'queue.resume': 'Melanjutkan antrean', 'job.retry': 'Mencoba ulang job', 'schedule.run': 'Menjalankan jadwal', 'settings.update': 'Mengubah pengaturan',
+};
+export const actionLabel = (a) => A[a] ?? a;

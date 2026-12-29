@@ -1,0 +1,136 @@
+[
+  {
+    "slug": "paper",
+    "name": "Paper",
+    "description": "Pilihan paling umum. Cepat dan mendukung plugin Bukkit.",
+    "installImage": "ghcr.io/pterodactyl/installers:debian",
+    "versions": [
+      "1.21.11",
+      "1.21.10",
+      "1.21.8",
+      "1.21.4",
+      "1.21.1",
+      "1.20.6",
+      "1.20.4",
+      "1.20.1",
+      "1.19.4",
+      "1.18.2",
+      "1.17.1",
+      "1.16.5",
+      "1.12.2"
+    ]
+  },
+  {
+    "slug": "purpur",
+    "name": "Purpur",
+    "description": "Turunan Paper dengan ratusan opsi gameplay tambahan.",
+    "installImage": "ghcr.io/pterodactyl/installers:debian",
+    "versions": [
+      "26.4.1",
+      "26.3",
+      "26.2",
+      "1.21.11",
+      "1.21.10",
+      "1.21.8",
+      "1.21.4",
+      "1.21.1",
+      "1.20.6",
+      "1.20.4",
+      "1.20.1",
+      "1.19.4",
+      "1.18.2",
+      "1.17.1",
+      "1.16.5"
+    ]
+  },
+  {
+    "slug": "vanilla",
+    "name": "Vanilla",
+    "description": "Server resmi Mojang tanpa modifikasi.",
+    "installImage": "ghcr.io/pterodactyl/installers:debian",
+    "versions": [
+      "26.4.1",
+      "26.3",
+      "26.2",
+      "1.21.11",
+      "1.21.10",
+      "1.21.8",
+      "1.21.4",
+      "1.21.1",
+      "1.20.6",
+      "1.20.4",
+      "1.20.1",
+      "1.19.4",
+      "1.18.2",
+      "1.17.1",
+      "1.16.5",
+      "1.12.2"
+    ]
+  },
+  {
+    "slug": "spigot",
+    "name": "Spigot",
+    "description": "Server plugin klasik. Instalasi 5-15 menit karena dikompilasi.",
+    "installImage": "eclipse-temurin:{java}-jdk",
+    "versions": [
+      "1.21.11",
+      "1.21.10",
+      "1.21.8",
+      "1.21.4",
+      "1.21.1",
+      "1.20.6",
+      "1.20.4",
+      "1.20.1",
+      "1.19.4",
+      "1.18.2",
+      "1.17.1",
+      "1.16.5",
+      "1.12.2"
+    ]
+  },
+  {
+    "slug": "fabric",
+    "name": "Fabric",
+    "description": "Mod loader ringan untuk versi terbaru.",
+    "installImage": "ghcr.io/pterodactyl/installers:debian",
+    "versions": [
+      "26.4.1",
+      "26.3",
+      "26.2",
+      "1.21.11",
+      "1.21.10",
+      "1.21.8",
+      "1.21.4",
+      "1.21.1",
+      "1.20.6",
+      "1.20.4",
+      "1.20.1",
+      "1.19.4",
+      "1.18.2",
+      "1.17.1",
+      "1.16.5"
+    ]
+  },
+  {
+    "slug": "forge",
+    "name": "Forge",
+    "description": "Mod loader untuk modpack besar.",
+    "installImage": "eclipse-temurin:{java}-jdk",
+    "versions": [
+      "26.4.1",
+      "26.3",
+      "26.2",
+      "1.21.11",
+      "1.21.8",
+      "1.21.4",
+      "1.21.1",
+      "1.20.6",
+      "1.20.4",
+      "1.20.1",
+      "1.19.4",
+      "1.18.2",
+      "1.16.5",
+      "1.12.2"
+    ]
+  }
+]

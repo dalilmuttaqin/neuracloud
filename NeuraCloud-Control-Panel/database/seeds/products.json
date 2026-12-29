@@ -1,0 +1,6 @@
+[
+  { "slug": "stone", "name": "Stone", "description": "Untuk survival kecil bersama beberapa teman.", "price": 25000, "durationDays": 30, "memoryMb": 2048, "cpuPercent": 100, "diskMb": 10240, "backups": 1, "databases": 1 },
+  { "slug": "iron", "name": "Iron", "description": "Cukup untuk komunitas kecil dengan belasan plugin.", "price": 50000, "durationDays": 30, "memoryMb": 4096, "cpuPercent": 200, "diskMb": 20480, "backups": 3, "databases": 2, "featured": true },
+  { "slug": "diamond", "name": "Diamond", "description": "Untuk server ramai dan modpack ringan.", "price": 95000, "durationDays": 30, "memoryMb": 8192, "cpuPercent": 300, "diskMb": 40960, "backups": 5, "databases": 3 },
+  { "slug": "netherite", "name": "Netherite", "description": "Untuk modpack besar dan jaringan minigame.", "price": 180000, "durationDays": 30, "memoryMb": 16384, "cpuPercent": 400, "diskMb": 81920, "backups": 8, "databases": 5 }
+]
